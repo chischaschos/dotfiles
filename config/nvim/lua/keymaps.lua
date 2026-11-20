@@ -20,14 +20,6 @@ vim.keymap.set('n', 'j', 'gj', opts)
 -- nnoremap k gk
 vim.keymap.set('n', 'k', 'gk', opts)
 
--- noremap <c-h> <c-w>h
-vim.keymap.set('n', '<c-h>', '<c-w>h', opts)
--- noremap <c-k> <c-w>k
-vim.keymap.set('n', '<c-k>', '<c-w>k', opts)
--- noremap <c-j> <c-w>j
-vim.keymap.set('n', '<c-j>', '<c-w>j', opts)
--- noremap <c-l> <c-w>l
-vim.keymap.set('n', '<c-l>', '<c-w>l', opts)
 
 vim.cmd('iab <expr> tts strftime("%a %e, %b %Y")')
 vim.cmd('iab <expr> fts strftime("%H:%M:%S %Z")')
