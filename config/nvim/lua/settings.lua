@@ -25,7 +25,6 @@ vim.opt.shiftwidth = 2
 vim.opt.tabstop = 2
 vim.opt.autoindent = true
 vim.opt.laststatus = 2
-vim.opt.secure = true
 vim.opt.softtabstop = 2
 vim.opt.splitbelow = true
 vim.opt.splitright = true
