@@ -5,7 +5,6 @@ vim.call('plug#begin', '~/.vim/bundle')
 -- Support bundles
 Plug 'editorconfig/editorconfig-vim'
 Plug 'nathanaelkane/vim-indent-guides'
-Plug 'neomake/neomake'
 Plug 'tpope/vim-unimpaired'
 Plug 'vim-scripts/gitignore'
 Plug 'yssl/QFEnter'
@@ -55,12 +54,10 @@ Plug 'roman/golden-ratio'
 
 --  Text manipulation
 Plug 'easymotion/vim-easymotion'
-Plug 'godlygeek/tabular'
 Plug 'junegunn/vim-easy-align'
 Plug 'kana/vim-textobj-user'
 Plug 'michaeljsmith/vim-indent-object'
 Plug 'rhysd/vim-textobj-ruby'
-Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
 
 Plug 'tinted-theming/base16-vim'
