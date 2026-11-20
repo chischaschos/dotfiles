@@ -13,7 +13,6 @@ vim.opt.smartcase = true
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.showcmd = true
-vim.opt.showmatch = true
 vim.opt.mouse = 'a'
 vim.opt.autowrite = true
 vim.opt.backup = false
