@@ -38,7 +38,7 @@ vim.opt.colorcolumn='73'
 
 vim.cmd [[
   " Remove trailing spaces when writing file
-  autocmd BufWritePre * :%s/\s\+$//e
+  autocmd BufWritePre * if &ft !~# 'markdown\|diff' | keeppatterns %s/\s\+$//e | endif
   autocmd BufRead *.rs :setlocal tags=./rusty-tags.vi;/
   autocmd BufWritePost *.rs :silent! exec "!rusty-tags vi --quiet --start-dir=" . expand('%:p:h') . "&" | redraw!
 ]]
