@@ -44,7 +44,7 @@ Plug 'hrsh7th/cmp-vsnip'
 Plug 'hrsh7th/vim-vsnip'
 
 -- trouble
-Plug 'kyazdani42/nvim-web-devicons'
+Plug 'nvim-tree/nvim-web-devicons'
 Plug 'folke/trouble.nvim'
 
 -- Git
@@ -73,9 +73,6 @@ Plug 'scalameta/nvim-metals'
 -- Plug 'vimwiki/vimwiki'
 -- Plug 'michal-h21/vim-zettel'
 
--- lua support
-Plug 'nvim-lua/plenary.nvim'
-
 -- tmux related
 Plug 'christoomey/vim-tmux-navigator'
 
@@ -85,6 +82,5 @@ Plug 'junegunn/fzf.vim'
 
 -- status line
 Plug 'nvim-lualine/lualine.nvim'
-Plug 'kyazdani42/nvim-web-devicons'
 
 vim.call('plug#end')
