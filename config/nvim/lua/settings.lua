@@ -36,9 +36,28 @@ vim.opt.wrap = false
 vim.opt.clipboard = 'unnamedplus'
 vim.opt.colorcolumn='73'
 
-vim.cmd [[
-  " Remove trailing spaces when writing file
-  autocmd BufWritePre * if &ft !~# 'markdown\|diff' | keeppatterns %s/\s\+$//e | endif
-  autocmd BufRead *.rs :setlocal tags=./rusty-tags.vi;/
-  autocmd BufWritePost *.rs :silent! exec "!rusty-tags vi --quiet --start-dir=" . expand('%:p:h') . "&" | redraw!
-]]
+local group = vim.api.nvim_create_augroup('settings', { clear = true })
+
+-- Remove trailing spaces when writing file
+vim.api.nvim_create_autocmd('BufWritePre', {
+  group = group,
+  callback = function()
+    if not vim.bo.filetype:match('^markdown$') and vim.bo.filetype ~= 'diff' then
+      vim.cmd([[keeppatterns %s/\s\+$//e]])
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd('BufRead', {
+  group = group,
+  pattern = '*.rs',
+  command = 'setlocal tags=./rusty-tags.vi;/',
+})
+
+vim.api.nvim_create_autocmd('BufWritePost', {
+  group = group,
+  pattern = '*.rs',
+  callback = function()
+    vim.fn.jobstart({ 'rusty-tags', 'vi', '--quiet', '--start-dir=' .. vim.fn.expand('%:p:h') })
+  end,
+})
