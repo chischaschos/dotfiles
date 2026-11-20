@@ -5,7 +5,7 @@ vim.keymap.set('n', '<leader>ew', ':e <C-R>=expand("%:p:h") . "/"<CR><CR>', opts
 vim.keymap.set('n', '<leader>e', ':e <C-R>=expand("%:p:h") . "/"<CR>', { noremap = true })
 
 -- Open config
-vim.keymap.set('n', '<leader>so', ':e $MYVIMRC<CR>', opts)
+vim.keymap.set('n', '<leader>ev', ':e $MYVIMRC<CR>', opts)
 vim.keymap.set('i', 'jk', '<Esc>', opts)
 
 -- Copy and paste to os clipboard
