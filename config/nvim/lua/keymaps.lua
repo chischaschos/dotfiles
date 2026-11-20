@@ -12,12 +12,6 @@ vim.keymap.set('i', 'jk', '<Esc>', opts)
 -- http://vim.wikia.com/wiki/Accessing_the_system_clipboard
 -- http://www.economyofeffort.com/2013/07/29/reattach-to-user-namespace-the-fix-for-your-tmux-in-os-x-woes/
 -- https://robots.thoughtbot.com/how-to-copy-and-paste-with-tmux-on-mac-os-x
-vim.keymap.set('n', '<leader>y', '"*y', opts)
-vim.keymap.set('v', '<leader>y', '"*y', opts)
-vim.keymap.set('n', '<leader>d', '"*d', opts)
-vim.keymap.set('v', '<leader>d', '"*d', opts)
-vim.keymap.set('n', '<leader>p', '"*p', opts)
-vim.keymap.set('v', '<leader>p', '"*p', opts)
 vim.keymap.set('n', '<leader>cfn', ':let @+=expand("%").":". line(".")<CR>', opts)
 
 -- Moving around, tabs, windows and buffers
