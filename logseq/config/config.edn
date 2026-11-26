@@ -49,17 +49,68 @@
    {:title "📅 Weekly TODO"
     :query [
             :find (pull ?b [*])
+            :in $ ?start ?next
             :where
+            [?b :block/marker ?marker]
+            [(contains? #{"TODO" "DOING" "NOW" "LATER" "WAITING"} ?marker)]
             (or
-              [?b :block/scheduled _]
-              [?b :block/marker "NOW"])
-            (not [?b :block/marker "DONE"])
+              [?b :block/scheduled ?d]
+              [?b :block/deadline ?d])
+            [(>= ?d ?start)]
+            [(<= ?d ?next)]
            ]
+    :inputs [:today :7d-after]
     :collapsed? false
     :breadcrumb-show? false
     :result-transform (fn [r]
                         (->> r
-                             (sort-by (fn [m] (get m :block/scheduled 0)) >)
+                             (sort-by (fn [m] (or (get m :block/scheduled)
+                                                  (get m :block/deadline)
+                                                  0)))
+                             (map (fn [m] (assoc m :block/collapsed? true)))))
+    }
+   {:title "⚠️ Expired TODO"
+    :query [
+            :find (pull ?b [*])
+            :in $ ?today
+            :where
+            [?b :block/marker ?marker]
+            [(contains? #{"TODO" "DOING" "NOW" "LATER" "WAITING"} ?marker)]
+            (or
+              [?b :block/scheduled ?d]
+              [?b :block/deadline ?d])
+            [(< ?d ?today)]
+           ]
+    :inputs [:today]
+    :collapsed? false
+    :breadcrumb-show? false
+    :result-transform (fn [r]
+                        (->> r
+                             (sort-by (fn [m] (or (get m :block/scheduled)
+                                                  (get m :block/deadline)
+                                                  0)))
+                             (map (fn [m] (assoc m :block/collapsed? true)))))
+    }
+   {:title "📥 Incoming TODO"
+    :query [
+            :find (pull ?b [*])
+            :in $ ?next
+            :where
+            [?b :block/marker ?marker]
+            [(contains? #{"TODO" "DOING" "NOW" "LATER" "WAITING"} ?marker)]
+            (or
+              [?b :block/scheduled ?d]
+              [?b :block/deadline ?d])
+            [(> ?d ?next)]
+           ]
+    :inputs [:7d-after]
+    :collapsed? true
+    :breadcrumb-show? false
+    :result-transform (fn [r]
+                        (->> r
+                             (sort-by (fn [m] (or (get m :block/scheduled)
+                                                  (get m :block/deadline)
+                                                  0)))
                              (map (fn [m] (assoc m :block/collapsed? true)))))
     }
    ]
