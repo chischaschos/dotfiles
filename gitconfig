@@ -65,3 +65,5 @@
 	required = true
 [fetch]
 	prune = true
+[user]
+	email = 135399+chischaschos@users.noreply.github.com
